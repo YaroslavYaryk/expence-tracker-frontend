@@ -7,6 +7,20 @@ export type TransactionCategoryDto = {
   icon?: string | null;
 };
 
+export type TransactionCreateRequest = {
+  type: TransactionType;
+  amount: string;          // original amount string
+  currency: string;        // original currency code
+  occurredAt: string;      // ISO
+  categoryId: string;
+  paymentMethod: PaymentMethod;
+  note?: string | null;
+  clientRef?: string | null;
+};
+
+export type TransactionCreateResponse = { id: string };
+
+
 export type TransactionDto = {
   id: string;
   type: TransactionType;
